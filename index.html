@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eDahab | أسعار الذهب والعملات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-top-row">
+                <div class="header-info">
+                    <h1 class="app-title">أسعار الذهب</h1>
+                    <div class="live-time-date">
+                        <span id="headerDate">--/--/----</span>
+                        <span id="headerTime">--:--:--</span>
+                    </div>
+                </div>
+                <div class="app-logo">DE</div>
+                <div class="header-actions">
+                    <i class="fas fa-sync-alt icon-btn" id="refreshBtn" onclick="refreshData()"></i>
+                    <i class="fas fa-user-circle icon-btn"></i>
+                    <i class="fas fa-info-circle icon-btn"></i>
+                </div>
+            </div>
+            
+            <div class="ticker-banner">
+                يخصم المحل 1% إلى 2% من سعر الشراء عند شراء المصوغات
+            </div>
+
+            <nav class="top-nav-tabs">
+                <button class="nav-btn active" onclick="switchTab('gold')">الذهب</button>
+                <button class="nav-btn" onclick="switchTab('silver')">الفضة</button>
+                <button class="nav-btn" onclick="switchTab('currency')">العملات</button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <section id="content-gold" class="tab-content active">
+                <div class="gold-hero-grid" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; padding: 12px;">
+                    <div class="price-card side-info">
+                        <span class="card-label">الفجوة السعرية</span>
+                        <h2 class="red-text" id="priceGap">--</h2>
+                        <p class="sagh-dollar">دولار الصاغة: <span id="usdSagh">--</span></p>
+                        <a href="#" style="color:var(--gold); font-size:0.7rem;">اضغط للتفاصيل</a>
+                    </div>
+                    <div class="price-card gold-border">
+                        <div class="card-title-row" style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                            <i class="fas fa-sync rotate-icon" style="color: var(--gold);"></i>
+                            <h3>عيار 21</h3>
+                        </div>
+                        <div class="main-prices">
+                            <div class="price-group">
+                                <span>بيع</span>
+                                <strong id="gold21_sell">--</strong>
+                            </div>
+                            <div class="price-group">
+                                <span>شراء</span>
+                                <strong id="gold21_buy">--</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="triple-grid">
+                    <div class="mini-card">
+                        <h4>عيار 24</h4>
+                        <p>بيع: <strong id="gold24_sell">--</strong></p>
+                        <p>شراء: <strong id="gold24_buy">--</strong></p>
+                    </div>
+                    <div class="mini-card">
+                        <h4>عيار 18</h4>
+                        <p>بيع: <strong id="gold18_sell">--</strong></p>
+                        <p>شراء: <strong id="gold18_buy">--</strong></p>
+                    </div>
+                    <div class="mini-card">
+                        <h4>عيار 14</h4>
+                        <p>بيع: <strong id="gold14_sell">--</strong></p>
+                        <p>شراء: <strong id="gold14_buy">--</strong></p>
+                    </div>
+                </div>
+
+                <div class="wide-price-bar">
+                    <span>سعر الجنيه الذهب اليوم</span>
+                    <strong id="goldCoinPrice">-- جنيه</strong>
+                </div>
+            </section>
+
+            <section id="content-guide" class="tab-content" style="display:none; text-align:center; padding:50px;">
+                <i class="fas fa-store" style="font-size:3rem; color:var(--gold);"></i>
+                <h2>دليل الصاغة</h2>
+                <p>قريباً.. قائمة بمحلات الصاغة</p>
+            </section>
+            <section id="content-bullion" class="tab-content" style="display:none;"></section>
+            <section id="content-news" class="tab-content" style="display:none;"></section>
+            <section id="content-more" class="tab-content" style="display:none;"></section>
+        </main>
+
+        <footer class="bottom-footer">
+            <div class="footer-item active" onclick="switchTab('gold', this)">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </div>
+            <div class="footer-item" onclick="switchTab('guide', this)">
+                <i class="fas fa-store"></i>
+                <span>دليل الصاغة</span>
+            </div>
+            <div class="footer-item" onclick="switchTab('bullion', this)">
+                <i class="fas fa-cubes"></i>
+                <span>السبائك</span>
+            </div>
+            <div class="footer-item" onclick="switchTab('news', this)">
+                <i class="fas fa-newspaper"></i>
+                <span>أخبار اقتصادية</span>
+            </div>
+            <div class="footer-item" onclick="switchTab('more', this)">
+                <i class="fas fa-bars"></i>
+                <span>المزيد</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="gold.js"></script>
+</body>
+</html>

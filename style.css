@@ -1,0 +1,300 @@
+/* ملف التنسيق النهائي الاحترافي - style.css لتحقيق التطابق التام مع الصورة */
+:root {
+    --gold: #d4af37;        /* لون الذهب الأساسي */
+    --gold-dark: #8a6d3b;   /* للتدريج الغامق */
+    --gold-light: #f1d592;  /* للنصوص الفاتحة */
+    --dark-bg: #0c0c0c;     /* الخلفية السوداء الغامقة جداً */
+    --card-bg: #1a1a1a;     /* خلفية الكروت (الأسود الفاتح) */
+    --card-border: #333;   /* حدود الكروت الخفيفة */
+    --text-white: #ffffff;
+    --text-gray: #a0a0a0;
+    --red: #ff4d4d;         /* لون الفجوة السعرية والدولار */
+}
+
+/* التنسيق العام للجسم */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* خط نظيف واحترافي */
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    direction: rtl; /* الاتجاه من اليمين لليسار */
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px; /* لتبدو كشاشة موبايل على الكمبيوتر */
+    min-height: 100vh;
+    background-color: var(--dark-bg);
+    position: relative;
+    padding-bottom: 90px; /* مساحة للقائمة السفلية العائمة */
+    overflow-x: hidden;
+}
+
+/* 1️⃣ تنسيق الهيدر الذهبي العلوي - مطابق للصورة تماماً */
+.main-header {
+    background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: #000; /* النصوص فوق الذهبي بالأسود */
+    padding: 25px 15px 15px 15px;
+    border-bottom-left-radius: 40px; /* انحناء قوي مثل الصورة */
+    border-bottom-right-radius: 40px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.header-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.app-title {
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.live-time-date {
+    font-size: 0.85rem;
+    font-weight: bold;
+    opacity: 0.9;
+}
+
+.app-logo-area {
+    text-align: center;
+}
+
+.app-logo {
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: #000;
+}
+
+/* أزرار الإجراءات العلوي (تحديث، معلومات، مستخدم) */
+.header-actions {
+    display: flex;
+    gap: 15px;
+    font-size: 1.2rem;
+}
+
+.icon-btn { cursor: pointer; transition: 0.3s; }
+.icon-btn:hover { opacity: 0.7; }
+
+/* شريط التنبيهات الأسود */
+.ticker-banner {
+    background-color: #000; /* أسود قاتم للشريط */
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 8px;
+    text-align: center;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+/* أزرار التبديل العلوي (ذهب، فضة، عملات) */
+.top-nav-tabs {
+    display: flex;
+    justify-content: space-around;
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 25px;
+    padding: 3px;
+    background-color: rgba(255,255,255,0.1);
+}
+
+.nav-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #000; /* النصوص سوداء */
+    padding: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.nav-btn.active {
+    background-color: var(--gold-light); /* الزر النشط فاتح */
+    color: #000;
+}
+
+/* 2️⃣ تنسيق الكروت الرئيسية للأسعار */
+.price-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr; /* نفس توزيع الصورة */
+    gap: 12px;
+    padding: 12px;
+}
+
+.price-card {
+    background-color: var(--card-bg);
+    border-radius: 18px;
+    padding: 15px;
+    border: 1.5px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+}
+
+/* تنسيق الفجوة السعرية (الكارت الأيمن الصغير) */
+.side-info {
+    text-align: center;
+}
+
+.card-label {
+    font-size: 0.8rem;
+    color: var(--text-gray);
+}
+
+.red-text {
+    color: var(--red);
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.sagh-dollar {
+    font-size: 0.85rem;
+    color: var(--text-white);
+}
+
+.usdSagh {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* تنسيق عيار 21 (الكارت الأيسر الكبير) */
+.main-prices {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.price-group {
+    text-align: center;
+}
+
+.price-group span {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.price-group strong {
+    font-size: 1.8rem;
+    color: var(--white);
+    display: block;
+}
+
+/* 3️⃣ الشبكة الثلاثية (عيار 24، 18، 14) */
+.triple-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    padding: 0 12px;
+}
+
+.mini-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 12px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.mini-card h4 {
+    color: var(--gold);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.mini-card p {
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    margin: 4px 0;
+}
+
+.mini-card p strong {
+    color: var(--white);
+    font-size: 0.8rem;
+}
+
+/* 4️⃣ شريط سعر الجنيه الذهب العريض */
+.wide-price-bar {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    margin: 12px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wide-price-bar span {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* 5️⃣ القائمة السفلية العائمة (Footer) */
+.bottom-footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 480px;
+    background-color: #111;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    border-top: 1px solid #333;
+    z-index: 1000;
+}
+
+.footer-item {
+    text-align: center;
+    color: var(--text-gray);
+    font-size: 0.7rem;
+    cursor: pointer;
+    flex: 1;
+}
+
+.footer-item.active {
+    color: var(--gold);
+}
+
+.footer-item i {
+    display: block;
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+/* حركة دوران لأيقونة التحديث */
+.fa-spin {
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+/* تأثير الأيقونة النشطة في الفوتر */
+.footer-item {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    color: #bbb; /* لون افتراضي هادئ */
+}
+
+.footer-item.active i, 
+.footer-item.active span {
+    color: #ffc107 !important; /* لون ذهبي مشرق */
+    text-shadow: 0 0 8px rgba(255, 193, 7, 0.4);
+}
+
+.footer-item:active {
+    transform: scale(0.9); /* تأثير ضغطة خفيفة */
+}
